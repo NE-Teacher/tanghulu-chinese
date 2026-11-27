@@ -564,7 +564,7 @@ const QUESTIONS = [
     "instruction": "빈칸에 들어갈 중국어는 무엇일까요?",
     "prompt": "중국에서는 '对不起' 대신 OOOO도 자주 사용해요.",
     "answer": "bù hǎoyìsi",
-    "explanation": "不好意思 /\n미안합니다, 실례합니다",
+    "explanation": "不好意思\n미안합니다, 실례합니다",
     "difficulty": 3,
     "type": "blank"
   }

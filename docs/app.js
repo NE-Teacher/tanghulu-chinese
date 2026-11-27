@@ -158,7 +158,7 @@
   function renderCard() {
     const q = findQuestion(currentId);
     const { main: promptMain, options: bracketOptions } = extractOptions(q.prompt);
-    const correctHanzi = q.explanation.split(/\s+\/\s+/)[0].trim();
+    const correctHanzi = q.explanation.split(/\s+\/\s+|\n/)[0].trim();
 
     let promptHtml;
     if (q.type === "picture") {
