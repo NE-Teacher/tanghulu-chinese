@@ -132,7 +132,7 @@
     if (!match) return { main: prompt, options: null };
     const main = prompt.slice(0, match.index).trim();
     const options = match[1]
-      .split(/[,，]/)
+      .split(/[,，/]/)
       .map((s) => s.trim())
       .filter(Boolean);
     return { main, options };
@@ -158,16 +158,11 @@
   function renderCard() {
     const q = findQuestion(currentId);
     const { main: promptMain, options: bracketOptions } = extractOptions(q.prompt);
-    const correctHanzi = q.explanation.includes(" / ")
-      ? q.explanation.split(" / ")[0].trim()
-      : q.explanation.trim();
+    const correctHanzi = q.explanation.split(/\s+\/\s+/)[0].trim();
 
     let promptHtml;
     if (q.type === "picture") {
       promptHtml = '<div class="pic-box" id="picBox"></div>';
-    } else if (q.type === "pinyin") {
-      const opts = q.prompt.split("/").map((s) => s.trim());
-      promptHtml = buildChips(opts, q.answer.trim());
     } else if (q.type === "blank") {
       const withBlanks = escapeHtml(promptMain).replace(
         /O+/g,
@@ -204,6 +199,7 @@
           q.id + '.mp3">🔊 발음 듣기</button></div>' +
         filledHtml +
         '<div class="explanation">' + escapeHtml(q.explanation) + "</div>" +
+        (q.tip ? '<div class="tip">* ' + escapeHtml(q.tip) + "</div>" : "") +
         (q.note ? '<div class="note">참고: ' + escapeHtml(q.note) + "</div>" : "") +
         "</div>";
     }
