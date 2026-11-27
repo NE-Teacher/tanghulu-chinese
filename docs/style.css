@@ -346,9 +346,6 @@ body {
   font-size: 20px;
   color: var(--ink-soft);
   text-align: center;
-  background: var(--bg);
-  border-radius: 10px;
-  padding: 14px 18px;
   line-height: 1.6;
   word-break: keep-all;
   display: flex;
@@ -375,14 +372,14 @@ body {
 }
 
 .exp-label {
-  justify-self: end;
-  font-size: 12px;
+  justify-self: stretch;
+  text-align: center;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink-soft);
-  border: 1px solid var(--line);
+  background: var(--bg);
   border-radius: 999px;
-  padding: 1px 8px;
-  opacity: 0.8;
+  padding: 3px 12px;
 }
 
 .exp-hanzi {

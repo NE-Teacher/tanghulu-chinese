@@ -180,7 +180,7 @@
       parseExplanation(q, promptMain)
         .map((it) =>
           '<div class="exp-item">' +
-          row("한자", "exp-hanzi", it.hanzi) +
+          row("중국어", "exp-hanzi", it.hanzi) +
           (it.meaning ? row("뜻", "exp-meaning", it.meaning) : "") +
           "</div>"
         )
