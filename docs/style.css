@@ -252,8 +252,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--grid-btn);
-  border: 1px dashed var(--line);
+  background: #fff;
 }
 
 .pic-box img {
@@ -351,8 +350,49 @@ body {
   border-radius: 10px;
   padding: 14px 18px;
   line-height: 1.6;
-  white-space: pre-line;
   word-break: keep-all;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exp-item + .exp-item {
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 10px;
+  text-align: left;
+}
+
+.exp-row {
+  display: contents;
+}
+
+.exp-label {
+  justify-self: end;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 8px;
+  opacity: 0.8;
+}
+
+.exp-hanzi {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.exp-meaning {
+  font-size: 18px;
 }
 
 .tip {

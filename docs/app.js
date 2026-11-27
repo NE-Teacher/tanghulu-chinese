@@ -155,6 +155,40 @@
     );
   }
 
+  // "学校 / 학교", "篮球 / 농구\n打篮球 / 농구를 하다", "不好意思\n미안합니다" → [{hanzi, meaning}]
+  function parseExplanation(q, promptMain) {
+    const items = [];
+    q.explanation.split("\n").forEach((line) => {
+      line = line.trim();
+      if (!line) return;
+      const m = line.match(/^(.*?)\s+\/\s+(.*)$/);
+      if (m) items.push({ hanzi: m[1].trim(), meaning: m[2].trim() });
+      else if (/[가-힣]/.test(line) && items.length) items[items.length - 1].meaning = line;
+      else items.push({ hanzi: line, meaning: "" });
+    });
+    // 단어 문제는 문제에 나온 우리말이 곧 뜻
+    if (q.type === "word" && items.length === 1 && !items[0].meaning) items[0].meaning = promptMain;
+    return items;
+  }
+
+  function buildExplanation(q, promptMain) {
+    const row = (label, cls, text) =>
+      '<div class="exp-row"><span class="exp-label">' + label + '</span><span class="' + cls + '">' +
+      escapeHtml(text) + "</span></div>";
+    return (
+      '<div class="explanation">' +
+      parseExplanation(q, promptMain)
+        .map((it) =>
+          '<div class="exp-item">' +
+          row("한자", "exp-hanzi", it.hanzi) +
+          (it.meaning ? row("뜻", "exp-meaning", it.meaning) : "") +
+          "</div>"
+        )
+        .join("") +
+      "</div>"
+    );
+  }
+
   function renderCard() {
     const q = findQuestion(currentId);
     const { main: promptMain, options: bracketOptions } = extractOptions(q.prompt);
@@ -198,7 +232,7 @@
         '<div class="answer-audio"><button class="speak-btn answer-speak-btn" id="answerSpeakBtn" data-audio="원본 데이터/tts/' +
           q.id + '.mp3">🔊 발음 듣기</button></div>' +
         filledHtml +
-        '<div class="explanation">' + escapeHtml(q.explanation) + "</div>" +
+        buildExplanation(q, promptMain) +
         (q.tip ? '<div class="tip">* ' + escapeHtml(q.tip) + "</div>" : "") +
         (q.note ? '<div class="note">참고: ' + escapeHtml(q.note) + "</div>" : "") +
         "</div>";
